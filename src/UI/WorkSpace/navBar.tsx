@@ -31,6 +31,7 @@ class navBar extends Component<Props, State> {
     }
 
     this.exportProject = this.exportProject.bind(this);
+    this.deployProject = this.deployProject.bind(this);
     this.refreshNavBar = this.refreshNavBar.bind(this);
   }
 
@@ -112,6 +113,10 @@ class navBar extends Component<Props, State> {
     this.props.projectService.exportProject();
   }
 
+  deployProject() {
+    this.props.projectService.deployProject();
+  }
+
   refreshNavBar() {
     this.forceUpdate();
   }
@@ -125,6 +130,7 @@ class navBar extends Component<Props, State> {
           <a title="Save project" onClick={this.saveProject.bind(this)}><span><img src="/images/menuIcons/save.png"></img></span></a>{" "}
           <a title="Save project as ..." onClick={this.saveProjectAs.bind(this)}><span><img src="/images/menuIcons/saveas.png"></img></span></a>{" "}
           <a title="Download project" onClick={this.exportProject.bind(this)}><span><img src="/images/menuIcons/download.png"></img></span></a>{" "}
+          <a title="Deploy project (DSPL - MAPE-K)" onClick={this.deployProject.bind(this)} style={{cursor: "pointer", fontWeight: "bold", marginLeft: "10px", color: "#007bff"}}><span>Deploy</span></a>{" "}
           <a title="Settings" onClick={() =>
             document.getElementById("projectManagement").click()
           }><span><img src="/images/menuIcons/settings.png"></img></span></a>{" "}

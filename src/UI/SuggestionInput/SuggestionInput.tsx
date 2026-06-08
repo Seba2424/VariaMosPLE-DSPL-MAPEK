@@ -259,7 +259,7 @@ export default class SuggestionInput extends Component<Props, State> {
             onKeyDown={this.inputText_onKeyDown.bind(this)}
             onChange={this.inputText_onChange.bind(this)}
             onFocus={this.inputText_onFocus.bind(this)}
-            value={this.state.text}
+            value={this.state.text || ""}
             autoComplete="new-item"
           />
           <div ref={this.modalDialogRef} className="autocomplete-items" >

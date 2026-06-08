@@ -42,6 +42,8 @@ import { handleCollaborativeProject,
          getProjectProvider} from "../../DataProvider/Services/collab/collaborationService";
 
 
+import axios from "axios";
+
 export default class ProjectService {
   private graph: any;
   private projectManager: ProjectManager = new ProjectManager();
@@ -962,6 +964,54 @@ export default class ProjectService {
 
   exportProject() {
     this.utils.downloadFile(this._project.name + ".json", this._project);
+  }
+
+  async deployProject() {
+    console.log("------- INICIANDO DESPLIEGUE MAPE-K -------");
+    
+    try {
+      // 1. Preparamos el payload (el JSON con tu Línea de Producto)
+      const payload = {
+        projectId: this._project.id,
+        projectName: this._project.name,
+        timestamp: new Date().toISOString(),
+        productLines: this._project.productLines
+      };
+
+      console.log("Payload a enviar al orquestador:", JSON.stringify(payload, null, 2));
+
+      // 2. Notificamos a la UI que empezó (Podría cambiarse por un spinner de carga)
+      alertify.message("📤 Enviando metadatos al orquestador MAPE-K...");
+
+      // 3. Enviamos el JSON al servidor que actuará como tu bucle MAPE
+      // IMPORTANTE: Esta URL dependerá de dónde programes el backend de tu Fase 3
+      const mapekEndpoint = process.env.REACT_APP_MAPEK_URL || "http://localhost:5005/api/v1/dspl/deploy";
+      
+      const response = await axios.post(mapekEndpoint, payload, {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      // 4. Procesamos la respuesta del backend
+      if (response.status === 200 || response.status === 201) {
+        console.log("Respuesta del orquestador:", response.data);
+        alertify.success(`✅ Despliegue exitoso (Bucle MAPE-K iniciado)`);
+        
+        // Fase 4: Aquí el conocimiento (Knowledge) recibe confirmación y podríamos, 
+        // por ejemplo, pintar de verde los componentes en VariaMos que ya están corriendo.
+      }
+
+    } catch (error: any) {
+      console.error("Error en la inyección de metadatos o despliegue:", error);
+      
+      // Si el servidor MAPE-K no está encendido o falla, lo mostramos amistosamente
+      if (error.code === 'ERR_NETWORK') {
+        alertify.error("❌ Orquestador MAPE-K inalcanzable. Verifique que el servicio de despliegue esté corriendo en el puerto 5005.");
+      } else {
+        alertify.error(`❌ Fallo en el despliegue DSPL: ${error.message}`);
+      }
+    }
   }
 
   /**

@@ -102,10 +102,7 @@ export const setupProjectSync = async (
 
   if (!collaborationData) {
     const projectDoc = new Y.Doc();
-    const websocketUrl = process.env.REACT_APP_WEBSOCKET_URL;
-    if (!websocketUrl) {
-      throw new Error("La URL del WebSocket no está configurada.");
-    }
+    const websocketUrl = process.env.REACT_APP_WEBSOCKET_URL || "ws://localhost:1234";
 
     const wsProvider = new WebsocketProvider(websocketUrl, projectId, projectDoc);
 

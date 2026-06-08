@@ -2218,14 +2218,14 @@ export default class MxGEditor extends Component<Props, State> {
     let selectedRelationshipsIds = MxgraphUtils.GetSelectedRelationshipsIds(this.graph, this.currentModel);
 
     if (selectedElementsIds.length > 0 || selectedRelationshipsIds.length > 0) {
-      items.push(<Dropdown.Item href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command="Delete">Delete</Dropdown.Item>);
-      items.push(<Dropdown.Item href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command="Properties">Properties</Dropdown.Item>);
+      items.push(<Dropdown.Item key="deleteItem" href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command="Delete">Delete</Dropdown.Item>);
+      items.push(<Dropdown.Item key="propertiesItem" href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command="Properties">Properties</Dropdown.Item>);
     }
 
     if (this.props.projectService.externalFunctions) {
       for (let i = 0; i < this.props.projectService.externalFunctions.length; i++) {
         const externalFunction = this.props.projectService.externalFunctions[i];
-        items.push(<Dropdown.Item href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command={i}>{externalFunction.label}</Dropdown.Item>);
+        items.push(<Dropdown.Item key={`externalFunc-${i}`} href="#" onClick={this.contexMenuElement_onClick.bind(this)} data-command={i}>{externalFunction.label}</Dropdown.Item>);
       }
     }
 

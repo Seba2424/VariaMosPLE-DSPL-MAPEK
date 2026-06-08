@@ -1138,7 +1138,7 @@ class TreeExplorer extends Component<Props, State> {
     }
 
     let treeItem = (
-      <TreeItem icon={icon} label={application.name} onAuxClick={(e) => this.updateApplicationSelected(e, idProductLine, idApplication)}>
+      <TreeItem key={`app-${idProductLine}-${idApplication}`} icon={icon} label={application.name} onAuxClick={(e) => this.updateApplicationSelected(e, idProductLine, idApplication)}>
         {treeItems}
       </TreeItem>
     );
@@ -1164,6 +1164,7 @@ class TreeExplorer extends Component<Props, State> {
   renderProductLine(productLine: ProductLine, idProductLine: number) {
     return (
         <TreeItem
+            key={`product-line-${idProductLine}`}
             icon="/images/treeView/productLine.png"
             label={productLine.name}
             onAuxClick={(e) => {

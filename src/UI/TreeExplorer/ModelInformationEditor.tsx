@@ -41,7 +41,7 @@ export default class ModelInformationEditor extends Component<Props, State> {
                       className="form-control"
                       placeholder=""
                       id="inputDescription"
-                      value={this.props.model.description}
+                      value={this.props.model.description || ""}
                       onChange={this.inputDescription_onChange}
                     />
                   </div>
@@ -66,7 +66,7 @@ export default class ModelInformationEditor extends Component<Props, State> {
                       className="form-control"
                       placeholder="Enter the reference source"
                       id="inputSource"
-                      value={this.props.model.source}
+                      value={this.props.model.source || ""}
                       onChange={this.inputSource_onChange}
                     />
                   </div>

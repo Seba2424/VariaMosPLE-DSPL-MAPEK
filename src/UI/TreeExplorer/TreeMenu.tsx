@@ -1154,13 +1154,14 @@ class TreeMenu extends Component<Props, State> {
     let items = [];
 
     if (this.state.optionAllowProductLine) {
-      items.push(<Dropdown.Item href="#" onClick={this.handleUpdateNewSelected} id="PRODUCTLINE">New product line</Dropdown.Item>);
-      items.push(<Dropdown.Item href="#" onClick={this.showPropertiesModal}>Properties</Dropdown.Item>);
+      items.push(<Dropdown.Item key="newProductLine" href="#" onClick={this.handleUpdateNewSelected} id="PRODUCTLINE">New product line</Dropdown.Item>);
+      items.push(<Dropdown.Item key="propertiesProductLine" href="#" onClick={this.showPropertiesModal}>Properties</Dropdown.Item>);
     }
     if (this.state.optionScopeEnable) {
       console.log("Rendering Scope management button");
       items.push(
         <Dropdown.Item
+          key="scopeManagement"
           href="#"
           onClick={this.showScopeManagementModal.bind(this)}
           id="SCOPE"
@@ -1171,19 +1172,19 @@ class TreeMenu extends Component<Props, State> {
     }
 
     if (this.state.optionAllowApplication) {
-      items.push(<Dropdown.Item href="#" onClick={this.handleUpdateNewSelected} id="APPLICATION">New application</Dropdown.Item>);
+      items.push(<Dropdown.Item key="newApplication" href="#" onClick={this.handleUpdateNewSelected} id="APPLICATION">New application</Dropdown.Item>);
     }
     if (this.state.optionAllowAdaptation) {
-      items.push(<Dropdown.Item href="#" onClick={this.handleUpdateNewSelected} id="ADAPTATION">New adaptation</Dropdown.Item>);
+      items.push(<Dropdown.Item key="newAdaptation" href="#" onClick={this.handleUpdateNewSelected} id="ADAPTATION">New adaptation</Dropdown.Item>);
     }
     if (this.state.optionAllowProperties) {
-      items.push(<Dropdown.Item href="#" onClick={this.showModelPropertiesModal} id="propertiesItem">Properties</Dropdown.Item>);
+      items.push(<Dropdown.Item key="propertiesItem" href="#" onClick={this.showModelPropertiesModal} id="propertiesItem">Properties</Dropdown.Item>);
     }
     if (this.state.optionAllowRename) {
-      items.push(<Dropdown.Item href="#" onClick={this.handleUpdateNewSelected} id="renameItem">Rename</Dropdown.Item>);
+      items.push(<Dropdown.Item key="renameItem" href="#" onClick={this.handleUpdateNewSelected} id="renameItem">Rename</Dropdown.Item>);
     }
     if (this.state.optionAllowDelete) {
-      items.push(<Dropdown.Item href="#" onClick={this.showDeleteModal} id="deleteItem">Delete</Dropdown.Item>);
+      items.push(<Dropdown.Item key="deleteItem" href="#" onClick={this.showDeleteModal} id="deleteItem">Delete</Dropdown.Item>);
     }
     if (this.state.optionAllowModelEnable) {
       let children = [];
@@ -1222,8 +1223,8 @@ class TreeMenu extends Component<Props, State> {
         }
       }
       if (true) {
-        items.push(<Dropdown.Item href="#" onClick={this.showSaveConfigurationModal.bind(this)} id="saveConfiguration">Save configuration</Dropdown.Item>);
-        items.push(<Dropdown.Item href="#" onClick={this.showConfigurationManagementModal.bind(this)} id="manageConfigurations">Configuration management</Dropdown.Item>);
+        items.push(<Dropdown.Item key="saveConfig" href="#" onClick={this.showSaveConfigurationModal.bind(this)} id="saveConfiguration">Save configuration</Dropdown.Item>);
+        items.push(<Dropdown.Item key="manageConfig" href="#" onClick={this.showConfigurationManagementModal.bind(this)} id="manageConfigurations">Configuration management</Dropdown.Item>);
       }
     }
 
@@ -1307,7 +1308,7 @@ class TreeMenu extends Component<Props, State> {
                 placeholder="Enter your query"
                 id="queryInputTxtArea"
                 style={{ height: "150px" }}
-                value={this.state.query}
+                value={this.state.query || ""}
                 onChange={this.updateQuery}
                 autoComplete="off"
               ></textarea>
