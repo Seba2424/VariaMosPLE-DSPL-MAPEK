@@ -1,9 +1,232 @@
+<!DOCTYPE html>
 <html>
-<head><title>Prueba Despliegue DSPL</title></head>
-<body style='text-align:center; padding:50px; font-family:Arial;'>
-<h1>Hola Tribunal Evaluador</h1>
-<p>Este sitio web contenedorizado fue desplegado automaticamente por el boton de VariaMos Front-End.</p>
-<p>Proyecto original: <b>navegacion</b></p>
-<p>Fase 3 & 4 Tesis: OK</p>
+<head>
+  <meta charset="utf-8">
+  <title>MAPE-K DSPL Console</title>
+  <style>
+    body { font-family: monospace; padding: 20px; line-height: 1.6; }
+    pre { background: #f4f4f4; padding: 15px; border: 1px solid #ddd; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h2>Consola de Despliegue DSPL (MAPE-K)</h2>
+  <p><b>Estado del Bucle:</b> Activo (Monitoreando...)</p>
+  <p><b>Proyecto Activo:</b> <span id="project-name">navegacion</span></p>
+  <h3>Metadatos del Despliegue (JSON):</h3>
+  <pre id="json-content">{
+  "projectId": "faaa74b6-9721-4bd3-8b08-39fe8402395f",
+  "projectName": "navegacion",
+  "timestamp": "2026-06-11T20:21:49.277Z",
+  "productLines": [
+    {
+      "id": "0aef930e-b4b9-4bc8-b48c-284ec8e8a940",
+      "name": "navegacion",
+      "type": "System",
+      "domain": "Retail",
+      "scope": {
+        "models": [],
+        "languagesAllowed": [],
+        "lineName": "",
+        "definition": "",
+        "purpose": "",
+        "strategicObjectives": "",
+        "marketSegment": "",
+        "marketSize": "",
+        "marketTrends": "",
+        "customerNeeds": "",
+        "customerExpectations": "",
+        "impactPotential": "Medium",
+        "derivedSystems": [],
+        "techConstraints": [],
+        "regulatoryConstraints": [],
+        "evolutionStrategy": "",
+        "capabilities": [],
+        "marketImpact": 0,
+        "technicalComplexity": "Medium",
+        "risk": "Medium",
+        "strategicPriority": "Medium",
+        "marketingComments": "",
+        "processComments": ""
+      },
+      "domainEngineering": {
+        "models": [
+          {
+            "id": "3d3caf53-e16f-4f55-a72d-82b5740ec2bb",
+            "name": "Class diagram",
+            "type": "Class diagram",
+            "languageId": "310",
+            "inconsistent": false,
+            "consistencyError": null,
+            "elements": [
+              {
+                "id": "3a3bb45b-ac59-4985-aeea-dc207a5bbb3f",
+                "type": "RootFeature",
+                "name": "RootFeature 1",
+                "x": 410,
+                "y": 145,
+                "width": 150,
+                "height": 66,
+                "parentId": null,
+                "properties": [
+                  {
+                    "id": "668ade82-ebf7-4821-a98b-a75218022d80",
+                    "name": "Selected",
+                    "value": "Undefined",
+                    "type": "String",
+                    "custom": false,
+                    "display": true,
+                    "comment": "Selected",
+                    "possibleValues": "Undefined,Selected,Unselected"
+                  }
+                ],
+                "sourceModelElements": []
+              },
+              {
+                "id": "4adba0f9-14b4-48b0-b9a9-9a6cc0da1017",
+                "type": "AbstractFeature",
+                "name": "BBBBBB",
+                "x": 650,
+                "y": 360,
+                "width": 150,
+                "height": 66,
+                "parentId": null,
+                "properties": [
+                  {
+                    "id": "7112d738-58a1-459e-a247-13accd3b49f8",
+                    "name": "Selected",
+                    "value": "Undefined",
+                    "type": "String",
+                    "custom": false,
+                    "display": true,
+                    "comment": "Selected",
+                    "possibleValues": "Undefined,Selected,Unselected"
+                  }
+                ],
+                "sourceModelElements": []
+              },
+              {
+                "id": "0092860e-eabf-4654-ae2a-4fab361b5cb9",
+                "type": "Bundle",
+                "name": "Bundle 1",
+                "x": 250,
+                "y": 330,
+                "width": 100,
+                "height": 50,
+                "parentId": null,
+                "properties": [
+                  {
+                    "id": "d2d9ad6d-9379-44bb-b871-a57c7a86fef7",
+                    "name": "Type",
+                    "value": "And",
+                    "type": "String",
+                    "custom": false,
+                    "display": true,
+                    "comment": "type options",
+                    "possibleValues": "And,Or,Xor,Range"
+                  },
+                  {
+                    "id": "6035a7cd-7ede-42f9-86ad-308b3a010aaa",
+                    "name": "RangeMin",
+                    "type": "String",
+                    "linked_property": "Type",
+                    "linked_value": "Range",
+                    "custom": false,
+                    "display": false
+                  },
+                  {
+                    "id": "b75c6143-fead-44ca-87d3-e2938f7a71d0",
+                    "name": "RangeMax",
+                    "type": "String",
+                    "linked_property": "Type",
+                    "linked_value": "Range",
+                    "custom": false,
+                    "display": false
+                  },
+                  {
+                    "id": "d6ca6ff6-b9a3-4919-a114-7fbdeded166f",
+                    "name": "Testing",
+                    "type": "Integer",
+                    "custom": false,
+                    "display": true,
+                    "comment": "prueba",
+                    "possibleValues": "1..10"
+                  }
+                ],
+                "sourceModelElements": []
+              }
+            ],
+            "relationships": [
+              {
+                "id": "9003813d-35cb-4964-83d4-dc7050829527",
+                "type": "AbstractFeature_Feature",
+                "name": "_",
+                "sourceId": "4adba0f9-14b4-48b0-b9a9-9a6cc0da1017",
+                "targetId": "4adba0f9-14b4-48b0-b9a9-9a6cc0da1017",
+                "points": [],
+                "min": 0,
+                "max": 9999999,
+                "properties": [
+                  {
+                    "id": "52943442-a7b4-4f3c-8f2d-680710a4dd3e",
+                    "name": "Type",
+                    "value": "Mandatory",
+                    "type": "String",
+                    "custom": false,
+                    "display": true,
+                    "possibleValues": "Mandatory,Optional,Includes,Excludes,IndividualCardinality"
+                  },
+                  {
+                    "id": "22c2323f-a9b1-4e4e-893a-16f0ba4ced86",
+                    "name": "MinValue",
+                    "type": "String",
+                    "linked_property": "Type",
+                    "linked_value": "IndividualCardinality",
+                    "custom": false,
+                    "display": false
+                  },
+                  {
+                    "id": "cffebb17-1ba6-411c-9084-f22733f858c3",
+                    "name": "MaxValue",
+                    "type": "String",
+                    "linked_property": "Type",
+                    "linked_value": "IndividualCardinality",
+                    "custom": false,
+                    "display": false
+                  }
+                ]
+              }
+            ],
+            "constraints": "",
+            "sourceModelIds": [],
+            "description": null,
+            "author": null,
+            "source": null
+          }
+        ],
+        "languagesAllowed": []
+      },
+      "applicationEngineering": {
+        "models": [],
+        "languagesAllowed": [],
+        "applications": []
+      }
+    }
+  ]
+}</pre>
+
+  <script>
+    setInterval(async () => {
+      try {
+        const response = await fetch('http://localhost:5005/api/v1/dspl/status');
+        if (response.ok) {
+          const data = await response.json();
+          document.getElementById('project-name').innerText = data.projectName || 'Ninguno';
+          document.getElementById('json-content').innerText = JSON.stringify(data, null, 2);
+        }
+      } catch (error) {
+        console.error('Error al consultar estado:', error);
+      }
+    }, 1000);
+  </script>
 </body>
 </html>
