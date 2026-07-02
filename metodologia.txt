@@ -1,0 +1,147 @@
+%-------------------------------------------------------------------------------------
+\chapter{Actividades realizadas\label{cap:cap3}}\newpage
+%-------------------------------------------------------------------------------------
+
+% - Objetivo General
+% -	Objetivos específicos
+% -	Metodología
+\paragraph{\LARGE{3. Actividades realizadas}} \hfill
+
+En este capítulo se detallan los lineamientos estratégicos y operativos que guían la 
+presente investigación para dar cumplimiento a los objetivos trazados previamente. En 
+primera instancia, se describe la metodología de desarrollo estructurada para abordar la 
+problemática técnica y, posteriormente, se desglosa el plan de trabajo cronológico, 
+evidenciando la continuidad entre la Actividad Formativa de 
+Investigación (AFE) y la 
+ejecución del Proyecto de Titulación.
+
+
+
+\section{Marco Metodológico}
+
+Para guiar la construcción y validación sistemática del prototipo funcional, esta investigación adopta una aproximación basada en la ciencia del diseño o Design Science Research (DSR), específicamente bajo el enfoque estructurado de la metodología de Roel Wieringa \cite{Wieringa2014}. Este paradigma resulta idóneo para proyectos de ingeniería de software, ya que organiza la investigación en torno a un ciclo iterativo de diseño enfocado en la resolución de problemas mediante la creación, análisis y validación de artefactos tecnológicos específicos dentro de un contexto controlado.
+
+Bajo este marco de trabajo, el desarrollo del prototipo funcional se estructuró en un plan de ingeniería compuesto por seis fases secuenciales e incrementales. Con el objetivo de garantizar la trazabilidad procedimental de la tesis, cada fase se encuentra vinculada directamente a un objetivo específico (OE), define las actividades técnicas requeridas, especifica la evidencia empírica que demuestra su obtención y establece un criterio de aceptación técnico cuantitativo o cualitativo para validar de forma rigurosa el progreso del proyecto.
+
+\subsection{Fases del Plan de Ingeniería y Criterios de Aceptación}
+
+\subsubsection{Fase 1: Diagnóstico de Línea Base y Análisis Técnico (Asociada a OE1)}
+\begin{itemize}
+    \item \textbf{Actividades:} Ejecución de ingeniería inversa sobre el código fuente de la plataforma VariaMos (arquitectura basada en React), con el fin de mapear sus estructuras lógicas de persistencia y determinar los puntos de extensión viables en los módulos de persistencia de metadatos estáticos \cite{Horcas2023}.
+    \item \textbf{Evidencia:} Especificación formal del esquema JSON nativo generado por VariaMos, identificando los arreglos de elementos lógicos y relaciones indexadas por identificadores únicos universales (UUID) \cite{Mazo2015}.
+    \item \textbf{Criterio de Aceptación:} Extracción exitosa y aislada de los metadatos estructurales desde el entorno gráfico local sin alterar las funciones nativas de consistencia de la plataforma.
+\end{itemize}
+
+\subsubsection{Fase 2: Diseño del Meta-modelo Dual y Arquitectura de Trazabilidad (Asociada a OE2)}
+\begin{itemize}
+    \item \textbf{Actividades:} Modelado conceptual del meta-modelo dividiendo el entorno en el Espacio del Problema(DomainFeature con atributos de variabilidad) y el Espacio de la   Solución ( ArchitectureComponent con el atributo de enlace técnico artifact\_url) \cite{Bobadilla2019}. Definición de las restricciones sintácticas (Syntax Constraints) para controlar la relación binaria dirigida ImplementedBy. Para formalizar este nuevo lenguaje y su relación con el resto de modelos, se estructuró un Metamodelo de Variabilidad Semántica (Ver Figura \ref{fig:metamodelo1}), el cual define las reglas de cardinalidad y herencia que el motor de VariaMos debe respetar.
+    \item \textbf{Evidencia:} Diagramas de componentes formales, especificación del diccionario del lenguaje extendido en el repositorio de VariaMos y representación visual del metamodelo.
+    \item \textbf{Criterio de Aceptación:} Validación sintáctica completa del lenguaje por parte del motor gráfico de VariaMos, garantizando la carga del lienzo web libre de excepciones de renderizado (\textit{crashes} de React).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[width=0.6\textwidth]{imagenes/metamodelo.drawio (2).png} 
+    \caption{Metamodelo del lenguaje propuesto para la trazabilidad semántica cruzada en VariaMos.}
+    \label{fig:metamodelo1}
+\end{figure}
+
+\subsubsection{Fase 3: Implementación Incremental del Controlador Autonómico (Asociada a OE3)}
+\begin{itemize}
+    \item \textbf{Actividades:} Programación independiente del microservicio de backend (Orquestador) garantizando la reproducibilidad tecnológica. Se construyó utilizando el entorno de ejecución Node.js y el framework Express.js. Se codificaron los módulos lógicos para las fases de Planificación (Plan) y Ejecución (Execute) de MAPE-K. Los artefactos de infraestructura base fueron gestionados mediante Git y alojados en repositorios públicos de GitHub. Finalmente, la ejecución de la infraestructura se delegó al motor de Docker y servidores web NGINX \cite{Weyns2019}.
+    \item \textbf{Evidencia:} Código fuente del backend modularizado, repositorios de control de versiones accesibles y trazas de depuración estructuradas en la consola de Node.js.
+    \item \textbf{Criterio de Aceptación:} Generación automatizada y correcta por construcción del archivo unificado index.html en el directorio de distribución física (dist/) tras el procesamiento asíncrono concurrente de peticiones REST entrantes.
+\end{itemize}
+
+\subsubsection{Fase 4: Integración Frontend-Backend y Canal de Comunicación (Asociada a OE3)}
+\begin{itemize}
+    \item \textbf{Actividades:} Intervención de la capa de aplicación del frontend de VariaMos (ProjectService.ts y navBar.tsx) para interceptar el grafo gráfico del lienzo. Implementación de llamadas a servicios HTTP utilizando la librería Axios para transmitir el payload de configuración mediante una API REST en caliente hacia el microservicio externo.
+    \item \textbf{Evidencia:} Registro en consola de la serialización del payload JSON y trazas de red con respuestas satisfactorias de tipo HTTP 200 OK.
+    \item \textbf{Criterio de Aceptación:} Sincronización e interoperabilidad síncrona del flujo de datos end-to-end, logrando la transmisión íntegra del JSON (con características en estado \textit{Selected}) al accionar el disparador de despliegue en la interfaz.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=1.0\textwidth]{imagenes/SecuenciaUMLtesis.png} 
+    \caption{Flujo de vida. }
+    \label{fig:FlujoDeVida}
+\end{figure}
+
+\subsubsection{Fase 5: Prueba de Concepto Empírica (Asociada a OE4)}
+\begin{itemize}
+    \item \textbf{Actividades:} Despliegue experimental de un caso de estudio real sensible al contexto (denominado ''Gestor de Aire'') en un entorno de virtualización controlado. Validación del lazo cerrado de control MAPE-K completo mediante la introducción de fluctuaciones operacionales en el modelo de características en tiempo de ejecución.
+    \item \textbf{Evidencia:} Capturas de pantalla e inspección de logs de la consola Docker del sistema administrado objetivo operando en runtime.
+    \item \textbf{Criterio de Aceptación:} Ejecución automatizada del ciclo completo (detección del cambio, análisis del payload, planificación de comandos y actualización del contenedor web NGINX) de forma continua y sin interrupciones del servicio.
+\end{itemize}
+
+\subsubsection{Fase 6: Evaluación Mediante Criterios Funcionales (Asociada a OE4)}
+\begin{itemize}
+    \item \textbf{Actividades:} Ejecución de una matriz de pruebas funcionales diseñada para evaluar la consistencia lógica del pipeline frente a escenarios críticos (selección múltiple de activos, exclusión por dependencias FODA y variaciones asimétricas de nombres de archivos en repositorios Git) \cite{Tavares2025}.
+    \item \textbf{Evidencia:} Matriz de evaluación funcional detallada y reporte analítico de consistencia estructural del HTML derivado frente al modelo base de conocimiento.
+    \item \textbf{Criterio de Aceptación:} Obtención de una tasa de éxito del 100\% en la concordancia semántica de las características declaradas como activas en VariaMos y los activos físicos inyectados y expuestos en el contenedor web de producción.
+\end{itemize}
+
+\subsection{Amenazas a la Validez}
+
+Con el fin de asegurar el rigor metodológico del prototipo y delimitar el alcance científico de las conclusiones, se identificaron y mitigaron tres categorías de amenazas a la validez del artefacto desarrollado:
+
+\begin{enumerate}
+    \item \textbf{Validez Interna (Locus de Control del Lazo Autonómico):} Una crítica común en sistemas autoadaptativos es el riesgo de desplegar bucles de control incompletos o asistidos. Para mitigar esta amenaza y garantizar la validez interna del artefacto, el prototipo funcional no delega componentes de decisión a agentes externos. Aunque el disparador inicial visual (botón ''Deploy'') actúa como la interfaz que consolida el estímulo del entorno de diseño, el flujo interno de Monitoreo y Análisis de las variables lógicas está codificado y automatizado de manera estricta dentro del pipeline de software, asegurando que la transición arquitectónica ocurra de manera autónoma una vez gatillado el evento.
+    
+    \item \textbf{Validez Externa (Generalización del Dominio):} La validación empírica se restringe al caso de estudio del ''Gestor de Aire'' utilizando contenedores NGINX y bloques HTML. Para mitigar el riesgo de acoplamiento rígido al dominio de prueba, el microservicio orquestador backend se diseñó bajo una lógica de abstracción agnóstica. El motor no contiene condicionales fijos para el caso de estudio; en su lugar, parsea de forma genérica el atributo artifact\_url del JSON, permitiendo que la arquitectura sea escalable hacia cualquier otra infraestructura de software basada en contenedores.
+    
+    \item \textbf{Validez de Conclusión (Integridad del Metamodelo):} Durante las etapas iniciales de diseño de la sintaxis abstracta en VariaMos, se observaron fallos críticos de renderizado de React (pantallas blancas) debido a inconsistencias de integridad referencial al agregar propiedades dinámicas directamente sobre las relaciones de enlace (relationships). Esta amenaza a la estabilidad del artefacto se mitigó mediante un ajuste arquitectónico de diseño: se eliminaron los atributos de las flechas y se inyectaron las propiedades FODA claves (Feature\_Type y Variation\_Type) como metadatos internos de los nodos (DomainFeature), garantizando un esquema JSON robusto y libre de nulos para el intérprete MAPE-K.
+
+    \item \textbf{Validez de Seguridad y Vulnerabilidades Arquitectónicas:} Dado que VariaMos opera como un servicio web accesible, la integración de un microservicio que utiliza librerías nativas como child\_process para ejecutar comandos de sistema a partir de un JSON introduce vectores de ataque críticos. En la presente prueba de concepto se han identificado riesgos inherentes, tales como: posible inyección de comandos (command injection), despliegue de imágenes Docker no autorizadas, ejecución de scripts maliciosos, acceso inseguro al socket de Docker, escalamiento de privilegios y la falta de autenticación mediante tokens en el endpoint /api/v1/dspl/deploy. Al tratarse de una validación de factibilidad arquitectónica, estas vulnerabilidades no fueron mitigadas en esta iteración, quedando documentadas como requerimientos imperativos de sanitización de entradas, validación de esquemas y aseguramiento de red (Zero Trust) para futuras implementaciones del prototipo en entornos de producción.
+\end{enumerate}
+
+\section{Plan de Trabajo e Hitos de Ingeniería}
+
+El cronograma operativo de esta investigación se estructuró en un horizonte continuo de 18 semanas de ejecución, transitando de manera incremental desde la conceptualización teórica hasta la validación empírica en producción. Para responder a la necesidad de transparencia procedimental y conectar metodológicamente la planificación temporal con la aproximación Design Science Research (DSR) declarada, a continuación se desglosan las actividades del proyecto agrupadas cronológicamente según las seis fases de la metodología.
+
+Como se ilustra en la Carta Gantt (Ver Figura \ref{fig:imagenes/cartagantt2026.png}), las actividades se planificaron asegurando que la integración y el empaquetado de los artefactos de software antecedieran estrictamente a las fases de despliegue y evaluación empírica.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{imagenes/cartagantt2026.png} 
+    \caption{Carta Gantt con la planificación y ejecución de las 18 semanas del proyecto de titulación.}
+    \label{fig:imagenes/cartagantt2026.png}
+\end{figure}
+
+\subsection{Semanas 1-4 | Fase 1: Diagnóstico de Línea Base y Acondicionamiento Técnico}
+Esta etapa inicial contempló la preparación del entorno de desarrollo local mediante el despliegue del código fuente de la plataforma VariaMos y la configuración de repositorios bajo control de versiones Git. Una vez operativa la infraestructura, se procedió con un análisis estructural (ingeniería inversa) de los componentes del frontend (basado en React), identificando los puntos de extensión exactos en los módulos de gestión de proyectos y persistencia lógicos. El entregable de esta fase fue la determinación de la línea base estructural, validando la factibilidad de capturar y alterar sus esquemas de metadatos.
+
+\subsection{Semanas 5-9 | Fase 2: Diseño del Meta-modelo Dual y Arquitectura de Trazabilidad}
+En esta fase se modeló la dinámica de adaptación definiendo la estrategia de mapeo conceptual. Para mitigar el acoplamiento semántico, se diseñó un meta-modelo dual que divide el ecosistema en el \textit{Espacio del Problema} y el \textit{Espacio de la Solución}. Para materializar esto en VariaMos, se especificó la sintaxis de un nuevo lenguaje compuesto por tres entidades principales y una relación conectora:
+
+\begin{itemize}
+    \item \textbf{\texttt{RootModel}} (Verde institucional): Nodo raíz del árbol de variabilidad.
+    \item \textbf{\texttt{DomainFeature}} (Verde institucional): Característica abstracta que expone la propiedad de estado \texttt{Selected}.
+    \item \textbf{\texttt{ArchitectureComponent}} (Naranja técnico): Artefacto ejecutable que aloja la propiedad técnica \texttt{artifact\_url} con la ruta del repositorio.
+    \item \textbf{\texttt{ImplementedBy}} (Línea discontinua): Relación de trazabilidad dirigida que enlaza ambos dominios mediante restricciones sintácticas.
+\end{itemize}
+
+\subsection{Semanas 10-12 | Fase 3: Implementación Incremental del Controlador Autonómico}
+Fase orientada intensivamente a la codificación del esqueleto ejecutable. Se programó el microservicio orquestador (backend) de forma independiente, utilizando Node.js y Express. Se desarrollaron los módulos lógicos responsables de operacionalizar las fases de Análisis, Planificación y Ejecución del ciclo MAPE-K, diseñando el motor para consumir el JSON, parsear sus propiedades y traducirlas en comandos de infraestructura como código (IaC). Esta fase culminó con el empaquetado del sistema en contenedores Docker reproducibles.
+
+\subsection{Semanas 13-15 | Fase 4: Integración Frontend-Backend y Canal de Comunicación}
+En paralelo a la consolidación del backend, se ejecutó la integración de la capa de aplicación del frontend de VariaMos (ProjectService.ts y navBar.tsx). Se inyectó el disparador visual de despliegue y se implementaron llamadas HTTP mediante la librería Axios para automatizar el envío síncrono del payload JSON hacia el orquestador. Asimismo, se resolvieron bloqueos de renderizado de React en los componentes de árboles lógicos (TreeExplorer.tsx) y menús contextuales (MxGEditor.tsx).
+
+\subsection{Semanas 16-17 | Fase 5: Prueba de Concepto Empírica}
+Esta etapa consistió en el despliegue del sistema completo en un entorno de virtualización controlado. El prototipo fue sometido a simulaciones de fluctuación de contexto mediante la alteración manual de características en el lienzo gráfico (Caso de estudio: ''Gestor de Aire''). Se verificó la capacidad del flujo end-to-end para recibir el payload, procesar las reglas y ejecutar subprocesos nativos que instanciaron, modificaron y expusieron contenedores NGINX en tiempo real.
+
+\subsection{Semana 18 | Fase 6 y Cierre: Evaluación Funcional y Redacción Técnica}
+Etapa final dedicada a la verificación de la consistencia lógica de las reconfiguraciones frente a los criterios de aceptación metodológicos. Se consolidó el repositorio de código abierto para garantizar la reproducibilidad científica y se llevó a cabo la redacción analítica del informe de titulación, cerrando formalmente el ciclo de la investigación.
+
+
+
+
+
+
+
+
+
+
+

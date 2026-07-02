@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const app = express();
 
+const BASE_REPO_URL = "https://raw.githubusercontent.com/Seba2424/dspl-core-assets/main/domains/gestor_aire/";
+
 app.use(cors());
 app.use(express.json());
 
@@ -26,26 +28,44 @@ app.post('/api/v1/dspl/deploy', async (req, res) => {
     lastDeployment = req.body;
     console.log(`Proyecto: "${projectName}"`);
 
-    // 1. Filtrado dinámico de características seleccionadas
+    // 1. Filtrado dinámico de características seleccionadas y sus relaciones
     const productLines = req.body.productLines || [];
     let elements = [];
+    let relationships = [];
     if (productLines.length > 0 && productLines[0].domainEngineering) {
       const models = productLines[0].domainEngineering.models || [];
       if (models.length > 0) {
         elements = models[0].elements || [];
+        relationships = models[0].relationships || [];
       }
     }
 
-    // Filtrar elementos cuyo estado de selección es estricto
-    const selectedElements = elements.filter((el) => {
-      return el.properties && el.properties.some((prop) => prop.name === 'Selected' && prop.value === 'Selected');
-    });
+    // Identificar IDs de elementos directamente seleccionados
+    const selectedIds = new Set(
+      elements
+        .filter((el) => el.properties && el.properties.some((prop) => prop.name === 'Selected' && prop.value === 'Selected'))
+        .map((el) => el.id)
+    );
 
+    const selectedElements = elements.filter((el) => selectedIds.has(el.id));
     console.log(`Características seleccionadas (${selectedElements.length}):`, selectedElements.map(el => el.name));
 
-    // 2. Extraer propiedades artifact_url de las seleccionadas
-    const targets = selectedElements.map((el) => {
-      const artProp = el.properties.find((prop) => prop.name === 'artifact_url');
+    // Identificar IDs de componentes/elementos relacionados (implementados por las características seleccionadas)
+    const relatedTargetIds = new Set();
+    relationships.forEach((rel) => {
+      if (selectedIds.has(rel.sourceId)) {
+        relatedTargetIds.add(rel.targetId);
+      }
+    });
+
+    // Elementos activos son los seleccionados directamente + los relacionados por relaciones desde los seleccionados
+    const activeElements = elements.filter((el) => {
+      return selectedIds.has(el.id) || relatedTargetIds.has(el.id);
+    });
+
+    // 2. Extraer propiedades artifact_url de los elementos activos
+    const targets = activeElements.map((el) => {
+      const artProp = el.properties ? el.properties.find((prop) => prop.name === 'artifact_url' || prop.name === 'artifact url') : null;
       return {
         name: el.name,
         url: artProp ? artProp.value : null
@@ -53,12 +73,13 @@ app.post('/api/v1/dspl/deploy', async (req, res) => {
     }).filter((t) => t.url != null);
 
     console.log(`URLs de recursos externos detectadas (${targets.length}):`);
-    targets.forEach(t => console.log(` - [${t.name}]: ${t.url}`));
+    targets.forEach(t => console.log(` - [${t.name}]: ${t.url} (URL completa: ${BASE_REPO_URL}${t.url})`));
 
     // 3. Recuperación asíncrona y concurrente de los assets
     const downloadPromises = targets.map((target) => {
-      console.log(`Iniciando descarga: ${target.url}`);
-      return fetch(target.url)
+      const fullUrl = BASE_REPO_URL + target.url;
+      console.log(`Iniciando descarga: ${fullUrl}`);
+      return fetch(fullUrl)
         .then((response) => {
           if (!response.ok) {
             throw new Error(`Estado HTTP ${response.status}`);
@@ -70,8 +91,8 @@ app.post('/api/v1/dspl/deploy', async (req, res) => {
           return `<!-- Inicio de Componente: ${target.name} -->\n${htmlCode}\n<!-- Fin de Componente: ${target.name} -->`;
         })
         .catch((error) => {
-          console.error(`Fallo descarga de "${target.name}" (${target.url}):`, error.message);
-          return `<!-- Error al cargar característica "${target.name}" desde ${target.url}: ${error.message} -->`;
+          console.error(`Fallo descarga de "${target.name}" (${fullUrl}):`, error.message);
+          return `<!-- Error al cargar característica "${target.name}" desde ${fullUrl}: ${error.message} -->`;
         });
     });
 
@@ -111,7 +132,7 @@ app.post('/api/v1/dspl/deploy', async (req, res) => {
 
     <!-- Grid de inyección genérico -->
     <main class="max-w-7xl mx-auto px-6 py-10 w-full">
-      <div id="spl-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="spl-container" class="bg-gray-100 p-6 rounded-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${compiledContent || `
           <div class="col-span-full bg-gray-50 border border-dashed border-gray-300 rounded-xl p-12 text-center">
             <span class="text-4xl">📭</span>
