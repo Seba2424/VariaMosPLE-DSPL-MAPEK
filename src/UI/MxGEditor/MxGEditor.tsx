@@ -108,6 +108,7 @@ export default class MxGEditor extends Component<Props, State> {
   awarenessUnsubscribe: (() => void) | null = null;
   incrementalUpdaters: Map<string, IncrementalGraphUpdater> = new Map();
   modelSnapshots: Map<string, { elements: any[], relationships: any[] }> = new Map();
+  autonomicPollingInterval: any = null;
 
 
   constructor(props: Props) {
@@ -335,6 +336,67 @@ export default class MxGEditor extends Component<Props, State> {
 
       });
 
+    }
+
+    // Cierre de Bucle Models@Runtime: Polling del estado del orquestador autónomo
+    this.autonomicPollingInterval = setInterval(() => {
+      console.log("[Models@Runtime] Iniciando bucle de sincronización con el Orquestador...");
+      this.syncWithOrquestadorStatus();
+    }, 5000);
+  }
+
+  componentWillUnmount() {
+    if (this.autonomicPollingInterval) {
+      clearInterval(this.autonomicPollingInterval);
+    }
+  }
+
+  async syncWithOrquestadorStatus() {
+    if (!this.currentModel) return;
+    try {
+      const host = window.location.hostname;
+      const response = await fetch(`http://${host}:5005/api/v1/dspl/status`);
+      if (!response.ok) return;
+      const statusData = await response.json();
+      
+      const productLines = statusData.productLines || [];
+      if (productLines.length === 0 || !productLines[0].domainEngineering) return;
+      const models = productLines[0].domainEngineering.models || [];
+      const remoteModel = models.find((m: any) => m.id === this.currentModel.id);
+      if (!remoteModel) return;
+
+      let hasChanges = false;
+      this.currentModel.elements.forEach((localEl: any) => {
+        if (localEl.type === 'DomainFeature') {
+          const remoteEl = remoteModel.elements.find((e: any) => e.id === localEl.id);
+          if (remoteEl) {
+            const localSelectedProp = localEl.properties.find((p: any) => p.name === 'Selected');
+            const remoteSelectedProp = remoteEl.properties.find((p: any) => p.name === 'Selected');
+            if (localSelectedProp && remoteSelectedProp && localSelectedProp.value !== remoteSelectedProp.value) {
+              console.log(`[Models@Runtime] Sincronizando característica "${localEl.name}": ${localSelectedProp.value} -> ${remoteSelectedProp.value}`);
+              localSelectedProp.value = remoteSelectedProp.value;
+              hasChanges = true;
+              
+              // Notificar al panel de propiedades que este elemento específico cambió
+              this.props.projectService.raiseEventUpdatedElement(
+                this.currentModel,
+                localEl
+              );
+            }
+          }
+        }
+      });
+
+      if (hasChanges) {
+        // Notificar a toda la app que el proyecto cambió para redibujar el canvas de forma global
+        this.props.projectService.raiseEventUpdateProject(
+          this.props.projectService.getProject(), 
+          this.currentModel.id
+        );
+        this.forceUpdate();
+      }
+    } catch (err) {
+      // El orquestador puede estar offline temporalmente
     }
   }
 

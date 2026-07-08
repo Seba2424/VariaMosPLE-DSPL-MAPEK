@@ -23,7 +23,7 @@
           </div>
         </div>
         <div class="bg-slate-700 px-4 py-2 rounded-lg border border-slate-600 text-xs font-semibold">
-          Derivación Activa
+          Derivación Activa: ALERTA_AIRE
         </div>
       </div>
     </header>
@@ -31,20 +31,49 @@
     <!-- Grid de inyección genérico -->
     <main class="max-w-7xl mx-auto px-6 py-10 w-full">
       <div id="spl-container" class="bg-gray-100 p-6 rounded-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-          <div class="col-span-full bg-gray-50 border border-dashed border-gray-300 rounded-xl p-12 text-center">
-            <span class="text-4xl">📭</span>
-            <h3 class="mt-4 text-lg font-medium text-gray-900">Sin componentes seleccionados</h3>
-            <p class="mt-1 text-sm text-gray-500">Configure características en su modelador para derivar dinámicamente.</p>
-          </div>
-        
+        <!-- Inicio de Componente: ambientes_cerrados -->
+<div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 transition transform hover:-translate-y-1 hover:shadow-lg">
+  <div class="flex items-center space-x-3 mb-4">
+    <span class="text-2xl">🏛️</span>
+    <h3 class="text-lg font-semibold text-gray-800">Ambientes Cerrados Disponibles</h3>
+  </div>
+  <ul class="space-y-3 text-sm text-gray-600">
+    <li class="flex justify-between border-b pb-2 border-gray-50">
+      <span>Museo Regional de la Araucanía</span>
+      <span class="text-green-600 font-semibold">Abierto</span>
+    </li>
+    <li class="flex justify-between border-b pb-2 border-gray-50">
+      <span>Biblioteca Galo Sepúlveda</span>
+      <span class="text-green-600 font-semibold">Abierto</span>
+    </li>
+    <li class="flex justify-between">
+      <span>Teatro Municipal de Temuco</span>
+      <span class="text-amber-600 font-semibold">Solo Eventos</span>
+    </li>
+  </ul>
+</div>
+
+<!-- Fin de Componente: ambientes_cerrados -->
+<!-- Inicio de Componente: visualizador_restriccion_uso_lena -->
+<div class="bg-amber-50 rounded-xl shadow-md border border-amber-200 p-6 transition transform hover:-translate-y-1 hover:shadow-lg">
+  <div class="flex items-center space-x-3 text-amber-800 mb-3">
+    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+    </svg>
+    <h3 class="text-lg font-semibold">Alerta de Calefacción</h3>
+  </div>
+  <p class="text-sm text-amber-950 font-medium">Estado actual: Preemergencia Ambiental</p>
+  <p class="mt-2 text-sm text-amber-900">Se restringe el uso de calefactores y cocinas a leña de 18:00 a 06:00 horas en el polígono urbano.</p>
+</div>
+
+<!-- Fin de Componente: visualizador_restriccion_uso_lena -->
       </div>
     </main>
   </div>
 
   <!-- Footer genérico -->
   <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-400 mt-12">
-    <div>&copy; 2026 Gestor Aire V7 • Generado automáticamente mediante pipeline de derivación genérico.</div>
+    <div>&copy; 2026 Gestor Aire V7 • Generado dinámicamente y adaptado de forma autónoma (MAPE-K).</div>
   </footer>
 </body>
 </html>
