@@ -728,7 +728,7 @@ class TreeExplorer extends Component<Props, State> {
                 );
                 newModel.id = modelState.id;
 
-                // 🔧 [FIX] Restaurar contenido preservado si existe
+                // [FIX] Restaurar contenido preservado si existe
                 const preservedContent = existingModelsContent.get(modelState.id);
                 if (preservedContent) {
                   newModel.elements = preservedContent.elements;
@@ -1249,35 +1249,35 @@ class TreeExplorer extends Component<Props, State> {
       switch (treeSyncStatus) {
         case 'connecting':
           return {
-            icon: '🔄',
+            icon: '[~]',
             color: '#ffc107',
             bgColor: '#fff3cd',
             borderColor: '#ffeaa7'
           };
         case 'syncing':
           return {
-            icon: '⏳',
+            icon: '[...]',
             color: '#17a2b8',
             bgColor: '#d1ecf1',
             borderColor: '#bee5eb'
           };
         case 'ready':
           return {
-            icon: '✅',
+            icon: '[OK]',
             color: '#28a745',
             bgColor: '#d4edda',
             borderColor: '#c3e6cb'
           };
         case 'error':
           return {
-            icon: '❌',
+            icon: '[ERROR]',
             color: '#dc3545',
             bgColor: '#f8d7da',
             borderColor: '#f5c6cb'
           };
         default:
           return {
-            icon: '❓',
+            icon: '[?]',
             color: '#6c757d',
             bgColor: '#e2e3e5',
             borderColor: '#d6d8db'

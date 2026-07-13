@@ -981,7 +981,7 @@ export default class ProjectService {
       console.log("Payload a enviar al orquestador:", JSON.stringify(payload, null, 2));
 
       // 2. Notificamos a la UI que empezó (Podría cambiarse por un spinner de carga)
-      alertify.message("📤 Enviando metadatos al orquestador MAPE-K...");
+      alertify.message("[INFO] Enviando metadatos al orquestador MAPE-K...");
 
       // 3. Enviamos el JSON al servidor que actuará como tu bucle MAPE
       // IMPORTANTE: Esta URL dependerá de dónde programes el backend de tu Fase 3
@@ -996,7 +996,7 @@ export default class ProjectService {
       // 4. Procesamos la respuesta del backend
       if (response.status === 200 || response.status === 201) {
         console.log("Respuesta del orquestador:", response.data);
-        alertify.success(`✅ Despliegue exitoso (Bucle MAPE-K iniciado)`);
+        alertify.success(`[EXITO] Despliegue exitoso (Bucle MAPE-K iniciado)`);
         
         // Fase 4: Aquí el conocimiento (Knowledge) recibe confirmación y podríamos, 
         // por ejemplo, pintar de verde los componentes en VariaMos que ya están corriendo.
@@ -1007,9 +1007,9 @@ export default class ProjectService {
       
       // Si el servidor MAPE-K no está encendido o falla, lo mostramos amistosamente
       if (error.code === 'ERR_NETWORK') {
-        alertify.error("❌ Orquestador MAPE-K inalcanzable. Verifique que el servicio de despliegue esté corriendo en el puerto 5005.");
+        alertify.error("[ERROR] Orquestador MAPE-K inalcanzable. Verifique que el servicio de despliegue esté corriendo en el puerto 5005.");
       } else {
-        alertify.error(`❌ Fallo en el despliegue DSPL: ${error.message}`);
+        alertify.error(`[ERROR] Fallo en el despliegue DSPL: ${error.message}`);
       }
     }
   }

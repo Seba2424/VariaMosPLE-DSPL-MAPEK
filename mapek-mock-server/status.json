@@ -1,7 +1,7 @@
 {
   "projectId": "14890eff-b781-4f4b-9c7b-a6da7edf9274",
   "projectName": "Gestor Aire V7",
-  "timestamp": "2026-07-07T16:05:25.354Z",
+  "timestamp": "2026-07-08T05:45:14.955Z",
   "productLines": [
     {
       "id": "9aec239d-7f05-4938-bb51-413d7261ff53",
@@ -268,7 +268,7 @@
                   {
                     "id": "22c3793c-da64-4a53-aff9-7ed9e4f66283",
                     "name": "Selected",
-                    "value": "Undefined",
+                    "value": "Selected",
                     "type": "String",
                     "custom": false,
                     "display": true,
@@ -428,7 +428,7 @@
                   {
                     "id": "671c06ad-e690-40f9-b301-c24a0922ab01",
                     "name": "Selected",
-                    "value": "Selected",
+                    "value": "Undefined",
                     "type": "String",
                     "custom": false,
                     "display": true,

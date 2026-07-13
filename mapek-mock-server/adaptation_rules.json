@@ -4,10 +4,22 @@
     "condition": "telemetry.aqi > 100",
     "desiredStateName": "alerta_aire",
     "actions": [
-      { "feature": "Visualizador restriccion de leña", "state": true },
-      { "feature": "Ambientes Cerrados", "state": true },
-      { "feature": "Ambientes Abiertos", "state": false },
-      { "feature": "Deportes", "state": false }
+      {
+        "feature": "Visualizador restriccion de leña",
+        "state": true
+      },
+      {
+        "feature": "Ambientes Cerrados",
+        "state": true
+      },
+      {
+        "feature": "Ambientes Abiertos",
+        "state": false
+      },
+      {
+        "feature": "Deportes",
+        "state": false
+      }
     ]
   },
   {
@@ -15,11 +27,26 @@
     "condition": "telemetry.isRaining === true && telemetry.aqi <= 100",
     "desiredStateName": "lluvia",
     "actions": [
-      { "feature": "Visualizador restriccion de leña", "state": false },
-      { "feature": "Ambientes Cerrados", "state": true },
-      { "feature": "Ambientes Abiertos", "state": false },
-      { "feature": "Entretenimiento Familiar", "state": true },
-      { "feature": "Deportes", "state": false }
+      {
+        "feature": "Visualizador restriccion de leña",
+        "state": false
+      },
+      {
+        "feature": "Ambientes Cerrados",
+        "state": true
+      },
+      {
+        "feature": "Ambientes Abiertos",
+        "state": false
+      },
+      {
+        "feature": "Entretenimiento Familiar",
+        "state": true
+      },
+      {
+        "feature": "Deportes",
+        "state": false
+      }
     ]
   },
   {
@@ -27,11 +54,26 @@
     "condition": "telemetry.temperature >= 15 && telemetry.temperature <= 28 && telemetry.isRaining === false && telemetry.aqi <= 100",
     "desiredStateName": "clima_ideal",
     "actions": [
-      { "feature": "Visualizador restriccion de leña", "state": false },
-      { "feature": "Ambientes Cerrados", "state": false },
-      { "feature": "Ambientes Abiertos", "state": true },
-      { "feature": "Deportes", "state": true },
-      { "feature": "Entretenimiento Familiar", "state": false }
+      {
+        "feature": "Visualizador restriccion de leña",
+        "state": false
+      },
+      {
+        "feature": "Ambientes Cerrados",
+        "state": false
+      },
+      {
+        "feature": "Ambientes Abiertos",
+        "state": true
+      },
+      {
+        "feature": "Deportes",
+        "state": true
+      },
+      {
+        "feature": "Entretenimiento Familiar",
+        "state": false
+      }
     ]
   },
   {
@@ -39,11 +81,26 @@
     "condition": "telemetry.temperature < 10 && telemetry.isRaining === false && telemetry.aqi <= 100",
     "desiredStateName": "frio_extremo",
     "actions": [
-      { "feature": "Visualizador restriccion de leña", "state": false },
-      { "feature": "Ambientes Cerrados", "state": true },
-      { "feature": "Ambientes Abiertos", "state": false },
-      { "feature": "Entretenimiento tercera edad", "state": true },
-      { "feature": "Deportes", "state": false }
+      {
+        "feature": "Visualizador restriccion de leña",
+        "state": false
+      },
+      {
+        "feature": "Ambientes Cerrados",
+        "state": true
+      },
+      {
+        "feature": "Ambientes Abiertos",
+        "state": false
+      },
+      {
+        "feature": "Entretenimiento tercera edad",
+        "state": true
+      },
+      {
+        "feature": "Deportes",
+        "state": false
+      }
     ]
   },
   {
@@ -51,10 +108,37 @@
     "condition": "true",
     "desiredStateName": "normal",
     "actions": [
-      { "feature": "Visualizador restriccion de leña", "state": false },
-      { "feature": "Ambientes Abiertos", "state": true },
-      { "feature": "Ambientes Cerrados", "state": false },
-      { "feature": "Deportes", "state": true }
+      {
+        "feature": "Visualizador restriccion de leña",
+        "state": false
+      },
+      {
+        "feature": "Ambientes Abiertos",
+        "state": true
+      },
+      {
+        "feature": "Ambientes Cerrados",
+        "state": false
+      },
+      {
+        "feature": "Deportes",
+        "state": true
+      }
+    ]
+  },
+  {
+    "name": "Nivel de estres",
+    "condition": "telemetry.aqi > 5",
+    "desiredStateName": "estres_alto",
+    "actions": [
+      {
+        "feature": "Deportes",
+        "state": true
+      },
+      {
+        "feature": "Entretenimiento Familiar",
+        "state": false
+      }
     ]
   }
 ]

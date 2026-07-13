@@ -12,7 +12,6 @@
 </head>
 <body class="bg-gray-50 min-h-screen flex flex-col justify-between">
   <div>
-    <!-- Encabezado genérico del producto derivado -->
     <header class="bg-slate-800 text-white shadow-md">
       <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
         <div class="flex items-center space-x-3">
@@ -23,12 +22,11 @@
           </div>
         </div>
         <div class="bg-slate-700 px-4 py-2 rounded-lg border border-slate-600 text-xs font-semibold">
-          Derivación Activa: ALERTA_AIRE
+          Derivación Activa: LLUVIA
         </div>
       </div>
     </header>
 
-    <!-- Grid de inyección genérico -->
     <main class="max-w-7xl mx-auto px-6 py-10 w-full">
       <div id="spl-container" class="bg-gray-100 p-6 rounded-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Inicio de Componente: ambientes_cerrados -->
@@ -54,24 +52,21 @@
 </div>
 
 <!-- Fin de Componente: ambientes_cerrados -->
-<!-- Inicio de Componente: visualizador_restriccion_uso_lena -->
-<div class="bg-amber-50 rounded-xl shadow-md border border-amber-200 p-6 transition transform hover:-translate-y-1 hover:shadow-lg">
-  <div class="flex items-center space-x-3 text-amber-800 mb-3">
-    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-    </svg>
-    <h3 class="text-lg font-semibold">Alerta de Calefacción</h3>
+<!-- Inicio de Componente: entretenimiento_familiar -->
+<div class="bg-indigo-50 rounded-xl shadow-sm border border-indigo-100 p-5">
+  <div class="flex items-center justify-between mb-2">
+    <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Familiar</span>
+    <span class="text-xl">🎲</span>
   </div>
-  <p class="text-sm text-amber-950 font-medium">Estado actual: Preemergencia Ambiental</p>
-  <p class="mt-2 text-sm text-amber-900">Se restringe el uso de calefactores y cocinas a leña de 18:00 a 06:00 horas en el polígono urbano.</p>
+  <h4 class="font-bold text-indigo-950 text-base">Tarde de Juegos & Cine</h4>
+  <p class="text-xs text-indigo-900 mt-1">Sugerencia: Noche de películas animadas y juegos de mesa clásicos en el living familiar.</p>
 </div>
 
-<!-- Fin de Componente: visualizador_restriccion_uso_lena -->
+<!-- Fin de Componente: entretenimiento_familiar -->
       </div>
     </main>
   </div>
 
-  <!-- Footer genérico -->
   <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-400 mt-12">
     <div>&copy; 2026 Gestor Aire V7 • Generado dinámicamente y adaptado de forma autónoma (MAPE-K).</div>
   </footer>
